@@ -6,18 +6,15 @@ import {
   ArrowRight,
   Download,
   CheckCircle2,
-  Layers,
-  Sparkles,
-  Phone,
-  FileCheck
+  MessageCircle,
+  ExternalLink
 } from "lucide-react";
 import { APPLICATIONS } from "@/data/applications";
-import { PRODUCTS } from "@/data/products";
+import { COMPANY } from "@/data/company";
 import { useApp } from "@/context/AppContext";
-import ProductCard from "@/components/ProductCard";
 
 export default function ApplicationsPage() {
-  const { setIsSampleDrawerOpen, openQuoteModal, setIsReferenceModalOpen } = useApp();
+  const { setIsSampleDrawerOpen, setIsReferenceModalOpen } = useApp();
 
   return (
     <div className="space-y-16 lg:space-y-24 py-10 lg:py-14 pb-20">
@@ -25,8 +22,8 @@ export default function ApplicationsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl overflow-hidden bg-[#071e3d] text-white p-8 sm:p-12 lg:p-16 shadow-2xl">
           <img
-            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80"
-            alt="Modern interior architecture"
+            src="/images/app-living-rooms.png"
+            alt="Modern interior decorative laminates"
             className="absolute inset-0 w-full h-full object-cover opacity-20"
           />
 
@@ -38,22 +35,25 @@ export default function ApplicationsPage() {
               Designed for <br /> Every Space
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Versatile surfaces for modern interiors, from homes to commercial spaces. Explore how Starlam laminates bring style and functionality to different applications across the UAE.
+              Versatile 0.8mm decorative laminates and HPL for modern interiors, from homes to commercial spaces across the UAE.
             </p>
 
             <div className="pt-4 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => setIsSampleDrawerOpen(true)}
-                className="bg-[#0266c8] hover:bg-[#0256a8] text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition-colors shadow-sm"
+                className="bg-[#0266c8] hover:bg-[#0256a8] text-white font-semibold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors shadow-sm"
               >
-                Request Free Application Swatches
+                Request Sample
               </button>
-              <button
-                onClick={() => openQuoteModal(null)}
-                className="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-xl transition-colors backdrop-blur-xs"
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors flex items-center gap-2"
               >
-                Project Consultation
-              </button>
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Consultation</span>
+              </a>
             </div>
           </div>
         </div>
@@ -105,16 +105,16 @@ export default function ApplicationsPage() {
                   </h2>
                 </div>
 
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                   {app.description}
                 </p>
 
                 {/* Highlights */}
                 <div className="space-y-2">
                   <div className="text-xs font-bold text-slate-900 uppercase tracking-wider">
-                    Key Performance Highlights
+                    Highlights
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
                     {app.specHighlights.map((hl, i) => (
                       <div key={i} className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -127,7 +127,7 @@ export default function ApplicationsPage() {
                 {/* Recommended Styles */}
                 <div className="bg-[#f0f6fc] p-4 rounded-xl border border-slate-200 space-y-2">
                   <div className="text-xs font-bold text-[#071e3d] uppercase tracking-wider">
-                    Popular Designs for this Space
+                    Popular Styles for this Space
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {app.popularDesigns.map((code, i) => (
@@ -141,21 +141,24 @@ export default function ApplicationsPage() {
                   </div>
                 </div>
 
-                <div className="pt-2 flex items-center gap-4">
+                <div className="pt-2 flex flex-wrap items-center gap-4">
                   <Link
                     href="/products"
                     className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0266c8] hover:text-[#0b345f] transition-colors"
                   >
-                    <span>Browse Matching Laminates</span>
+                    <span>Browse Laminates</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
 
-                  <button
-                    onClick={() => openQuoteModal(null)}
-                    className="text-xs font-semibold text-slate-500 hover:text-slate-800"
+                  <a
+                    href={COMPANY.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"
                   >
-                    Request BOQ Quote
-                  </button>
+                    <MessageCircle className="w-4 h-4" />
+                    Enquire on WhatsApp
+                  </a>
                 </div>
               </div>
             </div>
@@ -175,7 +178,7 @@ export default function ApplicationsPage() {
                 Explore Our Collection
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-                Browse our full range of laminates with details, finishes and applications.
+                View our decorative laminates with details, finishes and applications.
               </p>
             </div>
             <div className="pt-8">
@@ -184,7 +187,7 @@ export default function ApplicationsPage() {
                 className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors shadow-sm"
               >
                 <Download className="w-4 h-4 text-[#0266c8]" />
-                <span>Download Catalogue</span>
+                <span>View Catalogue</span>
               </Link>
             </div>
           </div>
@@ -195,7 +198,7 @@ export default function ApplicationsPage() {
                 SAMPLES
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold font-serif-heading">
-                Request Samples
+                Request Sample
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
                 Compare colours, textures and finishes before your final selection.
@@ -206,7 +209,7 @@ export default function ApplicationsPage() {
                 onClick={() => setIsSampleDrawerOpen(true)}
                 className="inline-flex items-center gap-2 bg-[#0266c8] hover:bg-[#0b345f] text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors shadow-sm"
               >
-                <span>Request Samples</span>
+                <span>Request Sample</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -218,8 +221,8 @@ export default function ApplicationsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#071e3d] text-white p-8 sm:p-12 lg:p-16">
           <img
-            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80"
-            alt="Interior design boardroom conference table"
+            src="/images/app-commercial-spaces.png"
+            alt="Commercial interior"
             className="absolute inset-0 w-full h-full object-cover opacity-25"
           />
 
@@ -230,15 +233,25 @@ export default function ApplicationsPage() {
             <h2 className="text-3xl sm:text-4xl font-bold font-serif-heading leading-tight">
               Share Your Requirement
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Have a design, drawing or reference image? Share it with us and we&apos;ll help you find the closest matching laminates from our collection.
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Have a design, drawing or reference image? Send it to us on WhatsApp and we&apos;ll help you find the closest matching decorative laminates.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors shadow-md"
+              >
+                <MessageCircle className="w-5 h-5" />
+                <span>Send on WhatsApp</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
               <button
                 onClick={() => setIsReferenceModalOpen(true)}
-                className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors shadow-md"
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors shadow-md"
               >
-                <span>Send Reference</span>
+                <span>Upload Online</span>
                 <ArrowRight className="w-4 h-4 text-[#0266c8]" />
               </button>
             </div>

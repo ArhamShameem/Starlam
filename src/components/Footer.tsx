@@ -7,20 +7,17 @@ import {
   Mail,
   MapPin,
   Clock,
-  ArrowRight,
-  ShieldCheck,
-  Truck,
-  Sparkles,
-  Layers,
+  MessageCircle,
   Send,
-  CheckCircle2
+  CheckCircle2,
+  ExternalLink
 } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { CATEGORIES } from "@/data/products";
 import { useApp } from "@/context/AppContext";
 
 export default function Footer() {
-  const { openQuoteModal, setIsReferenceModalOpen } = useApp();
+  const { setIsReferenceModalOpen } = useApp();
   const [subscribed, setSubscribed] = React.useState(false);
   const [email, setEmail] = React.useState("");
 
@@ -51,21 +48,23 @@ export default function Footer() {
               </span>
             </Link>
 
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Dubai-based premier supplier of high-pressure decorative laminates (HPL) and architectural surface panels. Serving interior contractors, joinery workshops, and fit-out professionals across all seven emirates of the UAE.
+            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
+              Dubai-based supplier of 0.8mm decorative laminates and high-pressure laminates (HPL) for furniture, joinery, and interior fit-outs — built on quality, variety, competitive pricing, and reliability.
             </p>
 
-            <div className="flex items-center gap-4 pt-2">
-              <button
-                onClick={() => openQuoteModal(null)}
-                className="bg-[#0266c8] hover:bg-[#0256a8] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors flex items-center gap-1.5"
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-5 py-3 rounded-xl transition-colors flex items-center gap-2 shadow-md"
               >
-                Request a Quote
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Us</span>
+              </a>
               <button
                 onClick={() => setIsReferenceModalOpen(true)}
-                className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
+                className="bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-3 rounded-xl transition-colors"
               >
                 Share Requirement
               </button>
@@ -90,7 +89,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/products" className="hover:text-white transition-colors">
-                  Laminate Products
+                  Decorative Laminates
                 </Link>
               </li>
               <li>
@@ -110,12 +109,12 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/faq" className="hover:text-white transition-colors">
-                  Frequently Asked Questions
+                  FAQ
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact & Locations
+                  Contact & Location Map
                 </Link>
               </li>
             </ul>
@@ -124,7 +123,7 @@ export default function Footer() {
           {/* Product Categories */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Collections
+              Collections (0.8mm)
             </h4>
             <ul className="space-y-2 text-sm">
               {CATEGORIES.map((cat) => (
@@ -134,69 +133,92 @@ export default function Footer() {
                     className="hover:text-white transition-colors flex items-center justify-between"
                   >
                     <span>{cat.name}</span>
-                    <span className="text-xs text-slate-500 font-mono">
-                      {cat.count}
-                    </span>
                   </Link>
                 </li>
               ))}
               <li className="pt-2">
                 <Link
                   href="/products"
-                  className="text-xs font-semibold text-[#0284c7] hover:underline"
+                  className="text-sm font-semibold text-[#38bdf8] hover:underline"
                 >
-                  View All 129+ Designs →
+                  Explore Selected Designs →
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact Details */}
-          <div className="space-y-3">
+          {/* Contact Details (Bigger & Clearer) */}
+          <div className="space-y-4">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider">
-              Dubai Office & Warehouse
+              Dubai Office & Contact
             </h4>
-            <ul className="space-y-2.5 text-xs text-slate-400">
+            <ul className="space-y-3 text-sm text-slate-200">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#0284c7] shrink-0 mt-0.5" />
-                <span>
-                  Industrial Area, Dubai, United Arab Emirates
-                  <br />
-                  <span className="text-slate-500">Fast UAE-Wide Logistics</span>
-                </span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#0284c7] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#38bdf8] shrink-0 mt-1" />
                 <div>
-                  <a href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`} className="hover:text-white transition-colors block">
+                  <span className="block">{COMPANY.address}</span>
+                  <Link
+                    href="/contact#location-map"
+                    className="text-xs text-[#38bdf8] hover:underline inline-flex items-center gap-1 mt-1"
+                  >
+                    View Location Map <ExternalLink className="w-3 h-3" />
+                  </Link>
+                </div>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-[#38bdf8] shrink-0 mt-1" />
+                <div className="font-semibold space-y-1">
+                  <a
+                    href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
+                    className="hover:text-white transition-colors block"
+                  >
                     {COMPANY.phone}
                   </a>
-                  <a href={`tel:${COMPANY.phone2.replace(/\s+/g, "")}`} className="hover:text-white transition-colors block">
+                  <a
+                    href={`tel:${COMPANY.phone2.replace(/\s+/g, "")}`}
+                    className="hover:text-white transition-colors block"
+                  >
                     {COMPANY.phone2}
                   </a>
                 </div>
               </li>
+              <li className="flex items-start gap-2.5">
+                <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-1" />
+                <div>
+                  <a
+                    href={COMPANY.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-400 hover:text-emerald-300 font-bold transition-colors block"
+                  >
+                    WhatsApp: {COMPANY.whatsapp}
+                  </a>
+                </div>
+              </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#0284c7] shrink-0" />
-                <a href={`mailto:${COMPANY.email}`} className="hover:text-white transition-colors break-all">
+                <Mail className="w-4 h-4 text-[#38bdf8] shrink-0" />
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="hover:text-white transition-colors break-all text-xs sm:text-sm"
+                >
                   {COMPANY.email}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#0284c7] shrink-0" />
+              <li className="flex items-start gap-2.5 text-xs text-slate-400">
+                <Clock className="w-4 h-4 text-[#38bdf8] shrink-0 mt-0.5" />
                 <span>{COMPANY.workingHours}</span>
               </li>
             </ul>
 
-            {/* Newsletter / Catalogue request */}
+            {/* Newsletter */}
             <div className="pt-2">
               <div className="text-xs font-semibold text-white mb-1.5">
-                Subscribe for New Arrivals
+                Updates & New Arrivals
               </div>
               {subscribed ? (
                 <div className="text-xs text-emerald-400 flex items-center gap-1.5 py-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  Thank you! You will receive our new collection alerts.
+                  Thank you for subscribing!
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex items-center gap-1.5">
@@ -222,14 +244,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
             © {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
-            <span>Decorative Laminates & HPL UAE</span>
-            <span>•</span>
-            <span>ISO Quality Standards</span>
+          <div className="flex items-center gap-4 sm:gap-6">
+            <span>Decorative Laminates & HPL (0.8mm)</span>
             <span>•</span>
             <span>Dubai, UAE</span>
           </div>

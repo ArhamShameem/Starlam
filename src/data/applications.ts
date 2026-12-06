@@ -16,65 +16,95 @@ export const APPLICATIONS: ApplicationArea[] = [
     name: "Wardrobes",
     slug: "wardrobes",
     subtitle: "Built-in & Walk-in Wardrobes",
-    image: "https://images.unsplash.com/photo-1558997519-83ea9252def8?auto=format&fit=crop&w=1000&q=80",
-    description: "Create seamless, luxurious wardrobe elevations with tactile linen textures, soft-touch solid colors, and synchronized warm woodgrains that resist daily friction.",
-    recommendedFinishes: ["Linen & Fabric Textures", "Matte Woodgrains", "Anti-fingerprint Solids"],
-    popularDesigns: ["SL-417 Linen Texture", "SL-101 Natural Oak", "SL-305 Cloud White"],
-    specHighlights: ["Scratch & scuff resistant", "Non-fading under interior LED lights", "Hygienic odor-free surface"]
+    image: "/images/app-wardrobes.png",
+    description:
+      "Create clean, modern wardrobe elevations with tactile fabric textures, matte solid colours, and natural woodgrain decorative laminates.",
+    recommendedFinishes: ["Linen & Fabric Textures", "Matte Woodgrains", "Solid Colours"],
+    popularDesigns: ["Linen Texture", "Natural Oak", "Cloud White"],
+    specHighlights: [
+      "0.8mm decorative laminate thickness",
+      "Wide variety of woodgrains & textures",
+      "Easy to clean & maintain"
+    ]
   },
   {
     id: "kitchens",
     name: "Kitchens",
     slug: "kitchens",
-    subtitle: "Cabinetry & Kitchen Islands",
-    image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=80",
-    description: "Engineered to withstand humidity, grease, and repeated cleaning. Ideal for sleek handle-less shutters, base cabinets, and monolithic waterfall islands.",
-    recommendedFinishes: ["Gloss Marble", "Matte Stone", "Deep Woodgrain"],
-    popularDesigns: ["SL-209 Calacatta White", "SL-612 Charcoal Grey", "SL-102 Walnut Crown"],
-    specHighlights: ["Steam and moisture resistant", "Resistant to citrus, oils & spices", "Impact durable edges"]
+    subtitle: "Cabinetry & Kitchen Shutters",
+    image: "/images/supply-furniture.png",
+    description:
+      "Decorative laminates and HPL suited for modern kitchen shutters, cabinetry, and pantry joinery with practical everyday maintenance.",
+    recommendedFinishes: ["Gloss Marble", "Matte Stone", "Woodgrain"],
+    popularDesigns: ["Calacatta White", "Charcoal Grey", "Walnut Crown"],
+    specHighlights: [
+      "0.8mm standard 4x8 ft sheets",
+      "Smooth easy-wipe surface",
+      "Consistent colour & finish"
+    ]
   },
   {
     id: "doors",
     name: "Doors",
     slug: "doors",
-    subtitle: "Interior & Main Flush Doors",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80",
-    description: "Transform standard door blanks into statement architectural entryways with rich vertical woodgrains and contemporary architectural finishes.",
-    recommendedFinishes: ["Crown Cut Woodgrain", "Brushed Metallic", "Matte Solid"],
-    popularDesigns: ["SL-102 Walnut Crown", "SL-103 Smoked Oak", "SL-523 Brushed Bronze"],
-    specHighlights: ["High dimensional stability", "Uniform color across multiple door sets", "Post-forming flexibility"]
+    subtitle: "Interior Flush Doors",
+    image: "/images/supply-fitout.png",
+    description:
+      "Finish interior flush doors with rich vertical woodgrains, stone tones, and contemporary decorative laminates for homes and offices.",
+    recommendedFinishes: ["Woodgrain", "Brushed Metallic", "Matte Solid"],
+    popularDesigns: ["Walnut Crown", "Smoked Oak", "Brushed Bronze"],
+    specHighlights: [
+      "0.8mm HPL for flush door bonding",
+      "Uniform finish across door sets",
+      "Available in matte, suede & textured"
+    ]
   },
   {
     id: "living-rooms",
     name: "Living Rooms",
     slug: "living-rooms",
-    subtitle: "TV Units & Wall Paneling",
-    image: "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=1000&q=80",
-    description: "Craft bespoke media consoles, fluted feature walls, and acoustic wall paneling that deliver depth, luxury, and warmth to modern residential living.",
+    subtitle: "TV Units & Wall Panelling",
+    image: "/images/app-living-rooms.png",
+    description:
+      "Craft bespoke media consoles, feature walls, and residential joinery that bring warmth and modern character to living spaces.",
     recommendedFinishes: ["Stone & Marble", "Natural Oak", "Suede Finish"],
-    popularDesigns: ["SL-207 Grey Marble", "SL-101 Natural Oak", "SL-522 Bronze Metal"],
-    specHighlights: ["Thermal resistance behind electronic gear", "Zero glare under ambient lighting", "Easy maintenance"]
+    popularDesigns: ["Grey Marble", "Natural Oak", "Bronze Metal"],
+    specHighlights: [
+      "Balanced matte and suede options",
+      "Pairs easily with wood & stone accents",
+      "Reliable batch consistency"
+    ]
   },
   {
     id: "reception-offices",
     name: "Reception & Offices",
     slug: "reception-offices",
-    subtitle: "Front Desks & Executive Suites",
-    image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80",
-    description: "Leave an unforgettable first impression. High-performance surface solutions for corporate reception counters, conference credenzas, and executive desking.",
-    recommendedFinishes: ["Marble Reproduction", "Brushed Bronze", "Anti-fingerprint Matte"],
-    popularDesigns: ["SL-208 Pietra Grey", "SL-523 Brushed Bronze", "SL-614 Charcoal Grey (Ultra)"],
-    specHighlights: ["Tested for heavy commercial traffic", "Resistant to coffee cup rings & disinfectants", "Curved reception panel capability"]
+    subtitle: "Front Desks & Workspaces",
+    image: "/images/hero-homepage.png",
+    description:
+      "Clean, professional decorative laminates and HPL for corporate reception counters, conference tables, and executive workstations.",
+    recommendedFinishes: ["Marble Designs", "Brushed Bronze", "Matte Solids"],
+    popularDesigns: ["Pietra Grey", "Brushed Bronze", "Charcoal Grey"],
+    specHighlights: [
+      "Designed for modern office joinery",
+      "Variety of professional tones",
+      "Competitive project pricing"
+    ]
   },
   {
     id: "commercial-spaces",
     name: "Commercial Spaces",
     slug: "commercial-spaces",
-    subtitle: "Retail, Hotels & Restaurants",
-    image: "https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1000&q=80",
-    description: "Robust surface laminates for high-traffic environments including boutique retail shops, restaurants, hotel lobbies, clinics, and education facilities.",
-    recommendedFinishes: ["Heavy Duty 1.2mm HPL", "Compact Laminates", "Textured Solids"],
-    popularDesigns: ["SL-421 Concrete Grey", "SL-301 Classic White", "SL-325 Sage Green"],
-    specHighlights: ["Fire retardant options available", "Bacterial resistant surface rating", "Long lifecycle value"]
+    subtitle: "Retail, Cafes & Hospitality",
+    image: "/images/app-commercial-spaces.png",
+    description:
+      "Versatile decorative laminates and HPL for retail counters, cafes, restaurants, and hospitality interiors across the UAE.",
+    recommendedFinishes: ["Woodgrain", "Stone & Concrete", "Solid Colours"],
+    popularDesigns: ["Concrete Grey", "Classic White", "Sage Green"],
+    specHighlights: [
+      "Consistent quality for fit-outs",
+      "Reliable stock availability",
+      "UAE-wide delivery support"
+    ]
   }
 ];

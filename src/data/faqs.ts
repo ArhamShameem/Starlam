@@ -1,6 +1,13 @@
 export interface FAQItem {
   id: string;
-  category: "General" | "Products & Specifications" | "Samples" | "Orders & Delivery" | "Pricing & Payments" | "Applications" | "Others";
+  category:
+    | "General"
+    | "Products & Specifications"
+    | "Samples"
+    | "Orders & Delivery"
+    | "Pricing & Payments"
+    | "Applications"
+    | "Others";
   question: string;
   answer: string;
 }
@@ -20,72 +27,84 @@ export const FAQS: FAQItem[] = [
     id: "faq-1",
     category: "General",
     question: "What types of laminates do you offer?",
-    answer: "Starlam offers a comprehensive range of high-pressure decorative laminates (HPL) including woodgrains, stone & marble reproductions, solid architectural colours, tactile fabric/linen textures, and metallic/special finishes. We also supply compact laminates for heavy-duty and wet area applications."
+    answer:
+      "Starlam offers decorative laminates and high-pressure laminates (HPL) across woodgrains, stone & marble, solid colours, fabric & textured finishes, and metallic/special designs."
   },
   {
     id: "faq-2",
     category: "Products & Specifications",
-    question: "What thickness options are available?",
-    answer: "Our standard decorative laminate sheets are available primarily in 0.8mm and 1.0mm thickness, which are ideal for joinery, furniture, and wall paneling. We also provide heavy-duty 1.2mm grade and compact board thicknesses ranging from 4mm to 18mm upon request."
+    question: "What thickness option is available?",
+    answer:
+      "Our decorative laminates are supplied in standard 0.8mm thickness, suited for furniture, joinery, cabinetry, doors, and interior fit-out applications."
   },
   {
     id: "faq-3",
     category: "Products & Specifications",
     question: "What is the standard sheet size?",
-    answer: "The industry standard sheet size stocked across our entire collection is 1220 mm x 2440 mm (equivalent to 4 ft x 8 ft). Selected designs may also be available in 1300 mm x 3050 mm (4.25 ft x 10 ft) for continuous door height paneling."
+    answer:
+      "The standard sheet size across our collection is 1220 mm x 2440 mm (4 ft x 8 ft)."
   },
   {
     id: "faq-4",
     category: "Orders & Delivery",
-    question: "Do you keep all designs in stock?",
-    answer: "Yes, we maintain substantial ready stock of our core collection (129+ designs) in our UAE warehouse facility in Dubai to ensure same-day dispatch and rapid turnaround for ongoing projects."
+    question: "Do you keep designs in stock in the UAE?",
+    answer:
+      "Yes, we maintain stock in our Dubai facility to support regular joinery orders and project requirements. Contact us on WhatsApp to confirm real-time stock for specific codes and quantities."
   },
   {
     id: "faq-5",
     category: "Samples",
-    question: "Can I get samples?",
-    answer: "Absolutely! We provide complimentary physical sample swatches (approx. A5 size) and sample folders for interior designers, architects, joinery contractors, and clients. You can request samples directly through our website sample basket or by contacting our team via WhatsApp."
+    question: "Can I get physical samples?",
+    answer:
+      "Yes! You can select the designs you want to compare and send your sample list directly to our team via WhatsApp using the Request Sample drawer or by messaging us directly."
   },
   {
     id: "faq-6",
     category: "Orders & Delivery",
     question: "Do you provide delivery across the UAE?",
-    answer: "Yes! We offer swift UAE-wide delivery across Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah. Free delivery is available on qualifying commercial batch orders."
+    answer:
+      "Yes, we provide reliable delivery across Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah on qualifying orders."
   },
   {
     id: "faq-7",
     category: "Pricing & Payments",
     question: "Is there a minimum order quantity (MOQ)?",
-    answer: "We support both trade clients and individual buyers! There is no strict MOQ for standard in-stock designs — you can order single sheets for sample prototypes or full container loads for large interior developments. Volume commercial discounts apply automatically."
+    answer:
+      "We support both trade customers and individual buyers. Reach out to us on WhatsApp with your required designs and sheet counts for pricing and availability."
   },
   {
     id: "faq-8",
     category: "Pricing & Payments",
-    question: "How can I get a quotation?",
-    answer: "You can request a quote instantly using our online 'Request a Quote' form, by sending your bill of quantities (BOQ) or design codes to info@starlamuae.com, or by messaging our sales desk via WhatsApp at +971 58 282 8477. We typically respond within 1-2 business hours."
+    question: "How can I get pricing or availability?",
+    answer:
+      "Simply message us directly on WhatsApp or call our sales desk with your design codes and quantity. Our team responds promptly with competitive trade and project pricing."
   },
   {
     id: "faq-9",
     category: "Others",
     question: "Can you help me find a matching design or replace an existing laminate?",
-    answer: "Yes! Our surface specialists have over 20 years of experience. Use our 'Share Your Requirement' tool to upload a photo of your existing laminate or architectural render, and our team will match it with the closest texture, color, and finish from our collection."
+    answer:
+      "Yes! Send us a photo or reference image on WhatsApp and our team will recommend the closest matching decorative laminate from our collection."
   },
   {
     id: "faq-10",
     category: "General",
     question: "Who are your main customers?",
-    answer: "We primarily supply interior fit-out contractors, joinery and carpentry workshops, furniture manufacturers, retail traders, interior designers, and architects. We are also happy to welcome individual homeowners selecting surfaces for their own residences."
+    answer:
+      "We supply interior contractors, joinery companies, furniture manufacturers, fit-out companies, retail traders, and designers & specifiers. Individual customers are welcome too."
   },
   {
     id: "faq-11",
     category: "Applications",
-    question: "Are Starlam laminates suitable for kitchen countertops and wet areas?",
-    answer: "Yes, our high-pressure laminates are heat-resistant, scratch-resistant, and non-porous, making them well-suited for kitchen cabinets, islands, and pantry worktops. For wet shower stalls or washroom cubicles, we recommend our solid compact laminate boards which are 100% waterproof."
+    question: "Where can Starlam 0.8mm decorative laminates be used?",
+    answer:
+      "They are widely used for wardrobes, kitchen cabinetry, interior doors, TV units, wall panelling, reception desks, office furniture, and retail fit-outs."
   },
   {
     id: "faq-12",
     category: "Products & Specifications",
     question: "What maintenance is required for decorative laminates?",
-    answer: "Starlam laminates require very little maintenance. Simply wipe the surface with a soft damp microfiber cloth and mild soapy water or glass cleaner. Avoid abrasive powders or steel wool pads to keep the luster flawless."
+    answer:
+      "Simply wipe the surface with a soft damp cloth and mild soap or standard non-abrasive cleaner. Avoid harsh abrasives or steel wool pads."
   }
 ];

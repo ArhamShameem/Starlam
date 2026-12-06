@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Check, Plus, ShoppingBag, ShieldCheck, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
+import { X, Check, Plus, MessageCircle, CheckCircle2, ExternalLink } from "lucide-react";
 import { useApp } from "@/context/AppContext";
+import { buildWhatsAppLink } from "@/data/company";
 
 export default function QuickViewModal() {
-  const { quickViewProduct, closeQuickView, sampleItems, addSample, removeSample, openQuoteModal } = useApp();
+  const { quickViewProduct, closeQuickView, sampleItems, addSample, removeSample } = useApp();
   const [isZoomed, setIsZoomed] = useState(false);
 
   if (!quickViewProduct) return null;
@@ -20,10 +21,9 @@ export default function QuickViewModal() {
     }
   };
 
-  const handleQuoteClick = () => {
-    closeQuickView();
-    openQuoteModal(quickViewProduct);
-  };
+  const whatsappProductUrl = buildWhatsAppLink(
+    `Hello Starlam! I would like pricing and availability for ${quickViewProduct.code} - ${quickViewProduct.name} (${quickViewProduct.category}, ${quickViewProduct.finish}, 0.8mm, 1220x2440mm).`
+  );
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
@@ -45,7 +45,7 @@ export default function QuickViewModal() {
           </button>
 
           <div className="grid grid-cols-1 md:grid-cols-2">
-            {/* Swatch Image & Zoom Area */}
+            {/* Image & Zoom Area */}
             <div className="relative bg-slate-100 flex flex-col justify-between overflow-hidden">
               <div
                 className={`relative aspect-square cursor-crosshair overflow-hidden ${
@@ -61,18 +61,18 @@ export default function QuickViewModal() {
                   }`}
                 />
                 <div className="absolute bottom-3 left-3 bg-slate-900/70 text-white text-[11px] px-2.5 py-1 rounded-full backdrop-blur-xs">
-                  {isZoomed ? "Click to reset" : "Click image to zoom texture"}
+                  {isZoomed ? "Click to reset" : "Click image to zoom"}
                 </div>
               </div>
 
-              {/* UAE Stock Indicator */}
+              {/* Stock Indicator */}
               <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
                 <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  Ready Stock in Dubai Warehouse
+                  Decorative Laminate / HPL
                 </span>
                 <span className="text-slate-500 font-mono">
-                  Standard 4 x 8 ft
+                  0.8mm • 4 x 8 ft
                 </span>
               </div>
             </div>
@@ -81,7 +81,7 @@ export default function QuickViewModal() {
             <div className="p-6 md:p-8 flex flex-col justify-between space-y-6">
               <div>
                 {/* Code & Category Badges */}
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="bg-[#0266c8]/10 text-[#0266c8] text-xs font-mono font-bold px-2.5 py-1 rounded-md">
                     {quickViewProduct.code}
                   </span>
@@ -97,22 +97,22 @@ export default function QuickViewModal() {
                   {quickViewProduct.name}
                 </h3>
 
-                <p className="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">
                   {quickViewProduct.description}
                 </p>
 
                 {/* Technical Specifications Table */}
-                <div className="mt-5 border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs">
+                <div className="mt-5 border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs sm:text-sm">
                   <div className="flex items-center justify-between p-2.5 bg-slate-50">
-                    <span className="text-slate-500">Sheet Dimensions</span>
+                    <span className="text-slate-500">Sheet Size</span>
                     <span className="font-semibold text-slate-900 font-mono">
                       {quickViewProduct.sheetSize}
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-2.5">
-                    <span className="text-slate-500">Available Thickness</span>
+                    <span className="text-slate-500">Thickness</span>
                     <span className="font-semibold text-slate-900">
-                      {quickViewProduct.thickness.join(" / ")}
+                      0.8mm
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 bg-slate-50">
@@ -122,9 +122,9 @@ export default function QuickViewModal() {
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-2.5">
-                    <span className="text-slate-500">Core Formulation</span>
+                    <span className="text-slate-500">Product Type</span>
                     <span className="font-semibold text-slate-900">
-                      High-Pressure Phenolic Resin Core
+                      Decorative Laminate (HPL)
                     </span>
                   </div>
                 </div>
@@ -132,9 +132,9 @@ export default function QuickViewModal() {
                 {/* Key Features */}
                 <div className="mt-4">
                   <div className="text-[11px] font-bold uppercase text-slate-400 tracking-wider mb-2">
-                    Key Features
+                    Highlights
                   </div>
-                  <div className="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700">
                     {quickViewProduct.features.map((feat, idx) => (
                       <div key={idx} className="flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -147,13 +147,13 @@ export default function QuickViewModal() {
                 {/* Recommended Applications */}
                 <div className="mt-4">
                   <div className="text-[11px] font-bold uppercase text-slate-400 tracking-wider mb-1.5">
-                    Recommended For
+                    Suitable For
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {quickViewProduct.recommendedApplications.map((app, idx) => (
                       <span
                         key={idx}
-                        className="bg-slate-100 text-slate-700 text-[11px] px-2.5 py-0.5 rounded-full"
+                        className="bg-slate-100 text-slate-700 text-xs px-2.5 py-0.5 rounded-full"
                       >
                         {app}
                       </span>
@@ -175,23 +175,26 @@ export default function QuickViewModal() {
                   {isSampleSelected ? (
                     <>
                       <Check className="w-4 h-4 text-emerald-600" />
-                      <span>Sample in Bag</span>
+                      <span>Added to Samples</span>
                     </>
                   ) : (
                     <>
                       <Plus className="w-4 h-4" />
-                      <span>Request Free Sample</span>
+                      <span>Request Sample</span>
                     </>
                   )}
                 </button>
 
-                <button
-                  onClick={handleQuoteClick}
-                  className="flex-1 bg-[#0266c8] hover:bg-[#0b345f] text-white py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-sm"
+                <a
+                  href={whatsappProductUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-sm"
                 >
-                  <span>Get Quote</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Enquire on WhatsApp</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>

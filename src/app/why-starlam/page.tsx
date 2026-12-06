@@ -1,32 +1,26 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import {
   Sparkles,
-  Award,
-  Layers,
-  Clock,
-  CheckCircle2,
-  ArrowRight,
   ShieldCheck,
+  BadgePercent,
   Truck,
-  HeartHandshake,
-  Check
+  Check,
+  MessageCircle,
+  ExternalLink
 } from "lucide-react";
-import { useApp } from "@/context/AppContext";
+import { COMPANY } from "@/data/company";
 
 export default function WhyStarlamPage() {
-  const { openQuoteModal, setIsSampleDrawerOpen } = useApp();
-
   return (
     <div className="space-y-16 lg:space-y-24 py-10 lg:py-14 pb-20">
       {/* 1. Hero Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl overflow-hidden bg-[#071e3d] text-white p-8 sm:p-12 lg:p-16 shadow-2xl">
           <img
-            src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1600&q=80"
-            alt="Laminate swatches flatlay"
+            src="/images/supply-designers.png"
+            alt="Decorative laminate swatches and design studio"
             className="absolute inset-0 w-full h-full object-cover opacity-20"
           />
 
@@ -39,85 +33,79 @@ export default function WhyStarlamPage() {
               Laminates
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              At Starlam, we combine premium products, practical solutions and dependable service to help you create spaces that are stylish, durable and functional.
+              At Starlam, we combine consistent quality, wide design variety, competitive pricing and reliable service to help you deliver modern interiors on time and on budget.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. 4 Core Pillars */}
+      {/* 2. 4 Core Pillars (Quality + Variety + Pricing + Reliability) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Pillar 1 */}
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <h3 className="font-bold text-slate-900 text-base">
+              Consistent Quality
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Reliable 0.8mm decorative laminates and HPL suited for furniture, joinery and modern interior fit-outs.
+            </p>
+          </div>
+
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
               <Sparkles className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-900 text-base">
-              Wide Design Selection
+              Wide Design Variety
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              A curated range of woodgrains, marbles, solid colours, textures and special finishes designed to harmonize with contemporary Dubai trends.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              A curated range of woodgrains, marbles, solid colours, fabric textures and special finishes across multiple tones.
             </p>
           </div>
 
-          {/* Pillar 2 */}
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
-              <Award className="w-6 h-6" />
+              <BadgePercent className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-900 text-base">
-              Premium Quality
+              Competitive Pricing
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Durable and reliable high pressure laminates suitable for modern interior requirements, tested for scratch, impact and thermal resistance.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Practical pricing structured for regular trade orders, joinery workshops, retail traders and large projects.
             </p>
           </div>
 
-          {/* Pillar 3 */}
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
             <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
-              <Layers className="w-6 h-6" />
+              <Truck className="w-6 h-6" />
             </div>
             <h3 className="font-bold text-slate-900 text-base">
-              Practical Solutions
+              Reliable Service
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Multiple finishes, thickness options (0.8mm, 1.0mm, 1.2mm, Compact) and expert technical guidance for the right application.
-            </p>
-          </div>
-
-          {/* Pillar 4 */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
-              <Clock className="w-6 h-6" />
-            </div>
-            <h3 className="font-bold text-slate-900 text-base">
-              Dependable Service
-            </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Dedicated support from enquiry to delivery, for regular orders and project requirements with fast response times.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Dedicated support from enquiry and sample comparison through to UAE delivery.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 3. OUR ADVANTAGE: Reliable Partner for Your Projects */}
+      {/* 3. OUR ADVANTAGE */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-[#f8fafc] border border-slate-200 rounded-3xl p-8 sm:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left: Image */}
             <div className="lg:col-span-5">
               <div className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-xl border border-slate-200">
                 <img
-                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80"
-                  alt="Starlam commercial fit out"
+                  src="/images/hero-homepage.png"
+                  alt="Starlam commercial interior"
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
 
-            {/* Right: Advantage Details */}
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0266c8]">
@@ -128,18 +116,17 @@ export default function WhyStarlamPage() {
                 </h2>
               </div>
 
-              <p className="text-sm text-slate-600 leading-relaxed">
-                We understand the needs of contractors, carpenters, designers and manufacturers, and offer a balance of quality, variety and value. Our goal is to build long-term relationships by consistently delivering the right products, on time, with reliable support.
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                We understand the needs of contractors, carpenters, designers and manufacturers, and offer the right balance of quality, variety, competitive pricing and dependable availability.
               </p>
 
-              {/* Checkmarks */}
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-full bg-[#0266c8] text-white flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-sm font-semibold text-slate-900">
-                    Consistent quality and finish across multiple batches
+                    Consistent quality and finish in 0.8mm thickness
                   </span>
                 </div>
 
@@ -148,7 +135,7 @@ export default function WhyStarlamPage() {
                     <Check className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-sm font-semibold text-slate-900">
-                    Competitive trade and contractor wholesale pricing
+                    Competitive trade and contractor pricing
                   </span>
                 </div>
 
@@ -157,22 +144,21 @@ export default function WhyStarlamPage() {
                     <Check className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-sm font-semibold text-slate-900">
-                    Prompt, tracked delivery across all seven Emirates
+                    Dependable delivery across the UAE
                   </span>
                 </div>
               </div>
 
-              {/* Two Stats */}
               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-200">
                 <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
                   <div className="text-3xl font-extrabold text-[#071e3d] font-mono">
-                    129+
+                    0.8mm
                   </div>
                   <div className="text-xs font-bold text-slate-800 mt-1">
-                    Designs in Stock
+                    Standard Thickness
                   </div>
                   <p className="text-[11px] text-slate-500">
-                    Wide range of colours & finishes
+                    1220 x 2440 mm (4 x 8 ft) sheets
                   </p>
                 </div>
 
@@ -181,10 +167,10 @@ export default function WhyStarlamPage() {
                     UAE Wide
                   </div>
                   <div className="text-xs font-bold text-slate-800 mt-1">
-                    Fast Delivery
+                    Reliable Delivery
                   </div>
                   <p className="text-[11px] text-slate-500">
-                    Supplying to projects & trade customers
+                    Supplying projects & trade customers
                   </p>
                 </div>
               </div>
@@ -193,12 +179,12 @@ export default function WhyStarlamPage() {
         </div>
       </section>
 
-      {/* 4. LET'S WORK TOGETHER BANNER */}
+      {/* 4. LET'S WORK TOGETHER BANNER (WhatsApp CTA) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-2xl overflow-hidden bg-[#071e3d] text-white p-8 sm:p-12 lg:p-16 shadow-2xl">
           <img
-            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80"
-            alt="Boardroom"
+            src="/images/app-commercial-spaces.png"
+            alt="Commercial cafe interior"
             className="absolute inset-0 w-full h-full object-cover opacity-20"
           />
 
@@ -209,17 +195,20 @@ export default function WhyStarlamPage() {
             <h2 className="text-3xl sm:text-4xl font-bold font-serif-heading leading-tight">
               Create Better Spaces with Starlam
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Explore our collection or get in touch for tailored recommendations for your residential, commercial or project requirements.
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Message us directly on WhatsApp for design recommendations, pricing, sample requests or stock availability for your residential or commercial requirements.
             </p>
             <div className="pt-2">
-              <button
-                onClick={() => openQuoteModal(null)}
-                className="bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors shadow-md flex items-center gap-2"
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-7 py-4 rounded-xl transition-colors shadow-lg"
               >
-                <span>Request a Quote</span>
-                <ArrowRight className="w-4 h-4 text-[#0266c8]" />
-              </button>
+                <MessageCircle className="w-5 h-5" />
+                <span>Chat on WhatsApp ({COMPANY.whatsapp})</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>

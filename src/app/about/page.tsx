@@ -5,29 +5,22 @@ import Link from "next/link";
 import {
   ShieldCheck,
   Truck,
-  Users,
-  TrendingUp,
-  ArrowRight,
-  CheckCircle2,
-  Building,
-  Award,
-  Calendar,
-  Sparkles
+  BadgePercent,
+  Layers,
+  MessageCircle,
+  ExternalLink
 } from "lucide-react";
 import { COMPANY } from "@/data/company";
-import { useApp } from "@/context/AppContext";
 
 export default function AboutPage() {
-  const { openQuoteModal, setIsSampleDrawerOpen } = useApp();
-
   return (
     <div className="space-y-16 lg:space-y-24 py-10 lg:py-14 pb-20">
       {/* 1. Hero Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl overflow-hidden bg-[#071e3d] text-white p-8 sm:p-12 lg:p-16 shadow-2xl">
           <img
-            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
-            alt="Corporate modern Dubai building"
+            src="/images/supply-fitout.png"
+            alt="Starlam interior fit-out decorative laminates"
             className="absolute inset-0 w-full h-full object-cover opacity-20"
           />
 
@@ -40,7 +33,7 @@ export default function AboutPage() {
               Decorative Laminates
             </h1>
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Starlam Building Materials Trading LLC is a UAE-based supplier of premium decorative laminates and HPL, serving the interior fit-out, joinery and furniture industry with quality products and dependable service.
+              Starlam Building Materials Trading LLC is a UAE-based supplier of 0.8mm decorative laminates and HPL, serving the interior fit-out, joinery and furniture industry with quality products, wide variety, competitive pricing and reliable service.
             </p>
           </div>
         </div>
@@ -60,44 +53,47 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Text Description */}
           <div className="lg:col-span-5 space-y-5">
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Starlam was established in 2024 with a clear vision — to provide a wide range of decorative laminates in the UAE with the right balance of quality, design and value.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Starlam was established in 2024 with a clear vision — to provide a wide variety of decorative laminates and HPL in the UAE with the right balance of quality, design, pricing and value.
             </p>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               With over 20 years of industry experience from our founders, we understand the needs of contractors, carpenters, designers and manufacturers. Our focus is on building long-term relationships by offering consistent quality, competitive pricing and reliable supply.
             </p>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Whether you are executing a landmark hospitality tower in Dubai, fit-outs in Abu Dhabi, or bespoke residential joinery in Sharjah, our strategically situated logistics hub provides seamless supply with zero downtime.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Whether you are executing commercial fit-outs or residential joinery in Dubai or across the UAE, our team is ready to support your schedule.
             </p>
 
             <div className="pt-2">
-              <button
-                onClick={() => openQuoteModal(null)}
-                className="bg-[#0266c8] hover:bg-[#0b345f] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg shadow-sm transition-colors flex items-center gap-2"
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-6 py-3.5 rounded-xl shadow-sm transition-colors"
               >
-                <span>Partner With Us</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <MessageCircle className="w-5 h-5" />
+                <span>Partner With Us on WhatsApp</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
-          {/* Center: Modern Warehouse Facility Photo */}
+          {/* Center: Actual Project/Showroom Photo */}
           <div className="lg:col-span-4">
             <div className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-xl border border-slate-200">
               <img
-                src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80"
-                alt="Starlam modern warehouse with stacked decorative laminate pallets"
+                src="/images/supply-furniture.png"
+                alt="Starlam decorative laminates in furniture and joinery"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#071e3d]/80 via-transparent to-transparent flex items-end p-4">
                 <span className="text-white text-xs font-semibold">
-                  Warehouse & Ready Stock in Dubai
+                  0.8mm Decorative Laminates & HPL in Dubai
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Right: Stat Cards (2024, 20+ Years, UAE) */}
+          {/* Right: Stat Cards */}
           <div className="lg:col-span-3 space-y-4">
             <div className="bg-[#f0f6fc] border border-slate-200 p-6 rounded-2xl">
               <div className="text-3xl font-extrabold text-[#071e3d] font-mono">
@@ -107,7 +103,7 @@ export default function AboutPage() {
                 Year of Establishment
               </div>
               <p className="text-[11px] text-slate-500 mt-0.5">
-                Modern enterprise built for speed
+                Focused on speed & reliability
               </p>
             </div>
 
@@ -131,14 +127,14 @@ export default function AboutPage() {
                 Based in Dubai
               </div>
               <p className="text-[11px] text-slate-500 mt-0.5">
-                Supplying projects across all 7 emirates
+                Supplying across all 7 emirates
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. OUR APPROACH */}
+      {/* 3. OUR APPROACH (Quality + Variety + Pricing + Reliability) */}
       <section className="bg-[#f8fafc] py-16 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center max-w-xl mx-auto space-y-2">
@@ -146,25 +142,47 @@ export default function AboutPage() {
               OUR APPROACH
             </span>
             <h2 className="text-3xl font-bold font-serif-heading text-slate-900">
-              The Pillars of Our Service
+              Quality, Variety, Pricing & Reliability
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* 1. Quality Products */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
               <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="font-bold text-slate-900 text-base">
-                Quality Products
+                Consistent Quality
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                A wide range of modern designs, finishes and textures engineered for high resistance against abrasions, stains, and moisture.
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Dependable 0.8mm decorative laminates and HPL suited for furniture, joinery and interior fit-outs.
               </p>
             </div>
 
-            {/* 2. Reliable Supply */}
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
+                <Layers className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-slate-900 text-base">
+                Wide Variety
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Modern designs across woodgrains, marbles, solid colours, fabric textures and special finishes.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
+                <BadgePercent className="w-6 h-6" />
+              </div>
+              <h3 className="font-bold text-slate-900 text-base">
+                Competitive Pricing
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Fair, competitive trade rates designed to help contractors, carpenters and dealers win projects.
+              </p>
+            </div>
+
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
               <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
                 <Truck className="w-6 h-6" />
@@ -172,34 +190,8 @@ export default function AboutPage() {
               <h3 className="font-bold text-slate-900 text-base">
                 Reliable Supply
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Consistent ready inventory in Dubai and timely delivery across the UAE so your carpentry line never pauses.
-              </p>
-            </div>
-
-            {/* 3. Customer Focus */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-slate-900 text-base">
-                Customer Focus
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Understanding your needs, project deadlines, and providing the right technical and aesthetic solutions.
-              </p>
-            </div>
-
-            {/* 4. Long-Term Partnerships */}
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center">
-                <TrendingUp className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-slate-900 text-base">
-                Long-Term Partnerships
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Growing together with our clients and suppliers through fair commercial trade terms and transparent support.
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Consistent Dubai stock and dependable delivery across the UAE to keep your projects moving.
               </p>
             </div>
           </div>
@@ -214,16 +206,25 @@ export default function AboutPage() {
               Ready to Discuss Your Project Requirements?
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Get in touch with our Dubai sales team or visit our showroom to experience our complete laminate range in person.
+              Message our Dubai sales team on WhatsApp or view our contact details & location map.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={COMPANY.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors flex items-center gap-2"
+            >
+              <MessageCircle className="w-5 h-5" />
+              <span>WhatsApp Us</span>
+            </a>
             <Link
               href="/contact"
-              className="bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors"
+              className="bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-colors"
             >
-              Contact Sales Team
+              Contact & Location
             </Link>
           </div>
         </div>

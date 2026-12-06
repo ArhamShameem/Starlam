@@ -239,7 +239,7 @@ export default function QuoteModal() {
                     rows={3}
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    placeholder="List desired codes (e.g., SL-102, SL-208), core thickness (0.8mm/1.0mm), delivery location, or timeline..."
+                    placeholder="List desired codes, thickness (0.8mm), delivery location, or timeline..."
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-800 focus:outline-hidden focus:border-[#0266c8] focus:bg-white"
                   />
                 </div>

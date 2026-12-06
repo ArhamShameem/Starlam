@@ -9,17 +9,8 @@ import {
   ShieldCheck,
   Truck,
   PackageCheck,
-  ChevronLeft,
-  ChevronRight,
-  HardHat,
-  Compass,
-  Store,
-  Armchair,
-  Building2,
-  Phone,
-  FileDown,
-  Sparkles,
-  Search,
+  BadgePercent,
+  MessageCircle,
   ExternalLink
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
@@ -29,10 +20,8 @@ import { WHO_WE_SUPPLY, COMPANY } from "@/data/company";
 import ProductCard from "@/components/ProductCard";
 
 export default function HomePage() {
-  const { openQuoteModal, setIsSampleDrawerOpen, setIsReferenceModalOpen } = useApp();
-
+  const { setIsSampleDrawerOpen, setIsReferenceModalOpen } = useApp();
   const [activeFilter, setActiveFilter] = useState<string>("All");
-  const [carouselIndex, setCarouselIndex] = useState(0);
 
   const popularProducts = PRODUCTS.filter((p) => p.isPopular);
 
@@ -41,19 +30,10 @@ export default function HomePage() {
       ? popularProducts
       : popularProducts.filter((p) => p.category.includes(activeFilter));
 
-  const handleNextCarousel = () => {
-    setCarouselIndex((prev) => (prev + 1) % Math.max(1, filteredPopular.length - 3));
-  };
-
-  const handlePrevCarousel = () => {
-    setCarouselIndex((prev) => (prev - 1 + Math.max(1, filteredPopular.length - 3)) % Math.max(1, filteredPopular.length - 3));
-  };
-
   return (
     <div className="space-y-16 lg:space-y-24 pb-20 overflow-hidden">
       {/* 1. HERO SECTION */}
       <section className="relative bg-[#071e3d] text-white overflow-hidden">
-        {/* Subtle decorative background lines */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,42 +53,45 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-xl font-normal leading-relaxed">
-                A wide range of decorative laminates and HPL for furniture, joinery and interior fit-out requirements across the UAE.
+                A wide range of 0.8mm decorative laminates and HPL for furniture, joinery and interior fit-out requirements across the UAE — delivering quality, variety, competitive pricing and reliability.
               </p>
 
-              {/* Action Buttons */}
+              {/* Action Buttons: Explore Collection + Big WhatsApp CTA */}
               <div className="flex flex-wrap items-center gap-4 pt-4">
                 <Link
                   href="/products"
-                  className="bg-[#0266c8] hover:bg-[#0256a8] text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-[#0266c8]/25 transition-all duration-200 flex items-center gap-2 group"
+                  className="bg-[#0266c8] hover:bg-[#0256a8] text-white font-semibold text-sm sm:text-base px-6 py-4 rounded-xl shadow-lg shadow-[#0266c8]/25 transition-all duration-200 flex items-center gap-2 group"
                 >
                   <span>Explore Collection</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
-                <button
-                  onClick={() => openQuoteModal(null)}
-                  className="bg-transparent hover:bg-white/10 text-white border border-white/30 font-semibold text-sm px-6 py-3.5 rounded-xl backdrop-blur-xs transition-colors"
+                <a
+                  href={COMPANY.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-xl shadow-lg shadow-emerald-600/25 transition-all duration-200 flex items-center gap-2.5"
                 >
-                  Request a Quote
-                </button>
+                  <MessageCircle className="w-5 h-5" />
+                  <span>WhatsApp Us</span>
+                </a>
               </div>
 
-              {/* Fast Trust Indicators */}
-              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 text-xs text-slate-300">
+              {/* Core Strengths */}
+              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-5 text-xs sm:text-sm text-slate-300">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-white text-sm">129+</span>
-                  <span className="text-slate-400">Exclusive Finishes</span>
+                  <span className="font-bold text-white">0.8mm</span>
+                  <span className="text-slate-400">Decorative Laminates / HPL</span>
                 </div>
                 <span className="text-white/20">•</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-white text-sm">Dubai</span>
-                  <span className="text-slate-400">Warehouse Stock</span>
+                  <span className="font-bold text-white">Dubai</span>
+                  <span className="text-slate-400">Ready Stock</span>
                 </div>
                 <span className="text-white/20">•</span>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-white text-sm">Free</span>
-                  <span className="text-slate-400">Physical Samples</span>
+                  <span className="font-bold text-white">Samples</span>
+                  <span className="text-slate-400">Available on Request</span>
                 </div>
               </div>
             </div>
@@ -117,8 +100,8 @@ export default function HomePage() {
             <div className="lg:col-span-5 relative h-full flex items-center justify-end">
               <div className="relative w-full aspect-4/3 lg:aspect-auto lg:h-[540px] rounded-2xl overflow-hidden shadow-2xl border border-white/15">
                 <img
-                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80"
-                  alt="Starlam modern commercial marble reception and wood fluting"
+                  src="/images/hero-homepage.png"
+                  alt="Starlam modern interior decorative laminates and HPL"
                   className="w-full h-full object-cover"
                 />
 
@@ -131,7 +114,7 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                {/* Overlaid highlight card */}
+                {/* Overlaid highlight card (anti-scratch removed per instructions) */}
                 <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:left-4 bg-white/95 backdrop-blur-md p-3.5 rounded-xl shadow-xl border border-white/40 text-slate-900 max-w-xs">
                   <div className="flex items-center gap-2.5">
                     <div className="w-10 h-10 rounded-lg bg-[#0266c8]/10 text-[#0266c8] flex items-center justify-center shrink-0">
@@ -139,10 +122,10 @@ export default function HomePage() {
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-900">
-                        High Pressure Laminates (HPL)
+                        Decorative Laminates & HPL
                       </div>
                       <div className="text-[11px] text-slate-500">
-                        1220 x 2440 mm • Anti-scratch
+                        1220 x 2440 mm • 0.8mm Thickness
                       </div>
                     </div>
                   </div>
@@ -153,55 +136,55 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. VALUE PROPS BAR */}
+      {/* 2. VALUE PROPS BAR (Quality + Variety + Pricing + Reliability) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 lg:-mt-14 relative z-20">
         <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 lg:p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
-            {/* 1. Wide Range */}
+            {/* 1. Quality */}
             <div className="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4 first:px-0">
-              <div className="p-3 rounded-xl bg-[#eef5fb] text-[#0266c8] shrink-0">
-                <Layers className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-bold text-slate-900 text-sm">Wide Range</h3>
-                <p className="text-xs text-slate-500 mt-0.5">129+ designs in stock</p>
-                <p className="text-[11px] text-slate-400 mt-1">Wood, stone, solids & textures</p>
-              </div>
-            </div>
-
-            {/* 2. Premium Quality */}
-            <div className="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4">
               <div className="p-3 rounded-xl bg-[#eef5fb] text-[#0266c8] shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900 text-sm">Premium Quality</h3>
-                <p className="text-xs text-slate-500 mt-0.5">For lasting interiors</p>
-                <p className="text-[11px] text-slate-400 mt-1">High abrasion & UV resistance</p>
+                <h3 className="font-bold text-slate-900 text-sm">Consistent Quality</h3>
+                <p className="text-xs text-slate-500 mt-0.5">0.8mm Decorative Laminates</p>
+                <p className="text-[11px] text-slate-400 mt-1">Built for lasting interiors</p>
               </div>
             </div>
 
-            {/* 3. UAE-wide Delivery */}
+            {/* 2. Variety */}
+            <div className="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4">
+              <div className="p-3 rounded-xl bg-[#eef5fb] text-[#0266c8] shrink-0">
+                <Layers className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">Wide Variety</h3>
+                <p className="text-xs text-slate-500 mt-0.5">Multiple textures & finishes</p>
+                <p className="text-[11px] text-slate-400 mt-1">Wood, stone, solids & fabrics</p>
+              </div>
+            </div>
+
+            {/* 3. Pricing */}
+            <div className="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4">
+              <div className="p-3 rounded-xl bg-[#eef5fb] text-[#0266c8] shrink-0">
+                <BadgePercent className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">Competitive Pricing</h3>
+                <p className="text-xs text-slate-500 mt-0.5">Great trade & project value</p>
+                <p className="text-[11px] text-slate-400 mt-1">Flexible order quantities</p>
+              </div>
+            </div>
+
+            {/* 4. Reliability */}
             <div className="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4">
               <div className="p-3 rounded-xl bg-[#eef5fb] text-[#0266c8] shrink-0">
                 <Truck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900 text-sm">UAE-wide Delivery</h3>
-                <p className="text-xs text-slate-500 mt-0.5">On qualifying orders</p>
-                <p className="text-[11px] text-slate-400 mt-1">Direct to site or warehouse</p>
-              </div>
-            </div>
-
-            {/* 4. Samples Available */}
-            <div className="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4">
-              <div className="p-3 rounded-xl bg-[#eef5fb] text-[#0266c8] shrink-0">
-                <PackageCheck className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="font-bold text-slate-900 text-sm">Samples Available</h3>
-                <p className="text-xs text-slate-500 mt-0.5">View and compare</p>
-                <p className="text-[11px] text-slate-400 mt-1">Touch & feel swatches for free</p>
+                <h3 className="font-bold text-slate-900 text-sm">Reliable Supply</h3>
+                <p className="text-xs text-slate-500 mt-0.5">UAE-wide delivery & samples</p>
+                <p className="text-[11px] text-slate-400 mt-1">Dependable support & stock</p>
               </div>
             </div>
           </div>
@@ -222,22 +205,32 @@ export default function HomePage() {
               Made Simpler
             </h2>
 
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Starlam Building Materials Trading LLC is a Dubai-based supplier of decorative laminates and HPL for furniture, joinery and interior fit-out requirements across the UAE.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Starlam Building Materials Trading LLC is a Dubai-based supplier of 0.8mm decorative laminates and HPL for furniture, joinery and interior fit-out requirements across the UAE.
             </p>
 
-            <p className="text-sm text-slate-600 leading-relaxed">
-              We help customers compare designs, finishes and suitable options for regular orders and project-specific requirements. With ready stock and dependable logistics, we keep your carpentry and fit-out projects on schedule.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              We combine consistent quality, wide design variety, competitive pricing and reliable supply to support contractors, carpenters, designers and retail partners.
             </p>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 bg-[#0266c8] hover:bg-[#0b345f] text-white font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 bg-[#0266c8] hover:bg-[#0b345f] text-white font-semibold text-xs uppercase tracking-wider px-5 py-3.5 rounded-lg transition-colors shadow-sm"
               >
                 <span>About Us</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
+
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-lg transition-colors shadow-sm"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </div>
 
@@ -279,17 +272,20 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+            <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                Individual homeowners and private customers are welcome too.
+                Individual customers are welcome too.
               </span>
-              <button
-                onClick={() => openQuoteModal(null)}
-                className="text-[#0266c8] font-semibold hover:underline"
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 font-bold hover:underline flex items-center gap-1"
               >
-                Inquire Now →
-              </button>
+                <MessageCircle className="w-3.5 h-3.5" />
+                Enquire on WhatsApp →
+              </a>
             </div>
           </div>
         </div>
@@ -307,7 +303,7 @@ export default function HomePage() {
                 Popular Choices
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                A curated selection of designs across woodgrains, marble, solids and textures.
+                A curated preview of our 0.8mm decorative laminates across woodgrains, marble, solids and textures. Contact us on WhatsApp for our full design folder.
               </p>
             </div>
 
@@ -316,7 +312,7 @@ export default function HomePage() {
                 href="/products"
                 className="text-xs font-bold text-[#0266c8] hover:text-[#0b345f] flex items-center gap-1.5"
               >
-                <span>View All Designs</span>
+                <span>View Selected Designs</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -328,10 +324,7 @@ export default function HomePage() {
               (category) => (
                 <button
                   key={category}
-                  onClick={() => {
-                    setActiveFilter(category);
-                    setCarouselIndex(0);
-                  }}
+                  onClick={() => setActiveFilter(category)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                     activeFilter === category
                       ? "bg-[#0266c8] text-white shadow-sm"
@@ -344,23 +337,24 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* Swatch Cards Grid */}
+          {/* Cards Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {filteredPopular.slice(0, 6).map((product) => (
               <ProductCard key={product.id} product={product} compact={true} />
             ))}
           </div>
 
-          {/* Additional Quick Banner */}
-          <div className="bg-white rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          {/* Request Sample Banner (Updated from "Order Sample Box" to "Request Sample") */}
+          <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
             <span className="text-slate-600">
-              Need to see how these textures match your lighting? Request our complimentary architect sample swatches.
+              Compare finishes and tones under your project lighting before finalizing your selection.
             </span>
             <button
               onClick={() => setIsSampleDrawerOpen(true)}
-              className="bg-[#071e3d] text-white px-4 py-2 rounded-lg font-semibold hover:bg-[#0266c8] transition-colors shrink-0"
+              className="bg-[#071e3d] text-white px-5 py-2.5 rounded-lg font-bold hover:bg-[#0266c8] transition-colors shrink-0 flex items-center gap-2"
             >
-              Order Sample Box
+              <PackageCheck className="w-4 h-4" />
+              <span>Request Sample</span>
             </button>
           </div>
         </div>
@@ -377,7 +371,7 @@ export default function HomePage() {
               Designed for Every Space
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              Versatile surfaces for modern interiors, from homes to commercial spaces.
+              Versatile 0.8mm decorative laminates and HPL for homes and commercial spaces.
             </p>
           </div>
 
@@ -426,7 +420,7 @@ export default function HomePage() {
       {/* 6. DUAL ACTION BANNER: E-CATALOGUE & SAMPLES */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Card 1: E-Catalogue (Dark Navy) */}
+          {/* Card 1: E-Catalogue */}
           <div className="bg-[#071e3d] text-white rounded-2xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-xl border border-white/10 group">
             <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-[#0266c8]/20 rounded-full blur-2xl pointer-events-none" />
 
@@ -438,7 +432,7 @@ export default function HomePage() {
                 Explore Our Collection
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-                Browse our full range of laminates with complete technical specifications, finishes and applications.
+                View our 0.8mm decorative laminates with finishes, standard sheet size, and applications.
               </p>
             </div>
 
@@ -448,22 +442,22 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors shadow-sm"
               >
                 <Download className="w-4 h-4 text-[#0266c8]" />
-                <span>Download Catalogue</span>
+                <span>View Catalogue</span>
               </Link>
             </div>
           </div>
 
-          {/* Card 2: Samples (Light/Neutral) */}
+          {/* Card 2: Request Sample */}
           <div className="bg-[#f0f6fc] text-slate-900 rounded-2xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-sm border border-slate-200 group">
             <div className="space-y-3 z-10">
               <span className="text-[11px] font-bold uppercase tracking-widest text-[#0266c8]">
                 SAMPLES
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold font-serif-heading">
-                Request Samples
+                Request Sample
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
-                Compare colours, textures and finishes in natural lighting before your final project selection.
+                Compare colours, textures and finishes before your final selection via WhatsApp.
               </p>
             </div>
 
@@ -472,7 +466,7 @@ export default function HomePage() {
                 onClick={() => setIsSampleDrawerOpen(true)}
                 className="inline-flex items-center gap-2 bg-[#0266c8] hover:bg-[#0b345f] text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors shadow-sm"
               >
-                <span>Request Samples</span>
+                <span>Request Sample</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -484,8 +478,8 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[#071e3d] text-white">
           <img
-            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80"
-            alt="Interior design boardroom conference table"
+            src="/images/app-commercial-spaces.png"
+            alt="Modern commercial interior with decorative laminates"
             className="absolute inset-0 w-full h-full object-cover opacity-25"
           />
 
@@ -498,28 +492,29 @@ export default function HomePage() {
               Share Your Requirement
             </h2>
 
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Have a design, drawing, competitor sample code, or reference image? Share it with us and we&apos;ll help you find the closest matching laminates from our collection.
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Have a design, drawing, or reference image? Send it to us on WhatsApp and our team will help you find the closest matching decorative laminates from our collection.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => setIsReferenceModalOpen(true)}
-                className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors shadow-md"
-              >
-                <span>Send Reference</span>
-                <ArrowRight className="w-4 h-4 text-[#0266c8]" />
-              </button>
-
               <a
                 href={COMPANY.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-5 py-3.5 rounded-lg transition-colors"
+                className="inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-7 py-4 rounded-xl transition-colors shadow-lg"
               >
-                <span>WhatsApp Image Direct</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <MessageCircle className="w-5 h-5" />
+                <span>Send Reference on WhatsApp</span>
+                <ExternalLink className="w-4 h-4" />
               </a>
+
+              <button
+                onClick={() => setIsReferenceModalOpen(true)}
+                className="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-[#071e3d] font-bold text-xs uppercase tracking-wider px-5 py-4 rounded-xl transition-colors shadow-md"
+              >
+                <span>Upload Online</span>
+                <ArrowRight className="w-4 h-4 text-[#0266c8]" />
+              </button>
             </div>
           </div>
         </div>

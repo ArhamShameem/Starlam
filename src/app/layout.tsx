@@ -24,12 +24,11 @@ const serifFont = Playfair_Display({
 export const metadata: Metadata = {
   title: "STARLAM | Decorative Laminates & HPL UAE | Building Materials Trading LLC",
   description:
-    "Dubai-based premier supplier of decorative laminates, high-pressure laminates (HPL), compact boards and modern architectural surfaces for interior fit-out, joinery, and furniture across the UAE.",
+    "Dubai-based supplier of 0.8mm decorative laminates and high-pressure laminates (HPL) for furniture, joinery, and interior fit-outs across the UAE.",
   keywords: [
     "Decorative Laminates UAE",
-    "Mica Dubai",
     "HPL Sheets UAE",
-    "Sunmica supplier Dubai",
+    "0.8mm Laminates Dubai",
     "Building Materials Trading LLC",
     "Woodgrain Laminates",
     "Marble Laminates",
@@ -48,6 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${sansFont.variable} ${serifFont.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-white text-slate-800 font-sans selection:bg-[#0266c8]/20 selection:text-[#0b345f]">

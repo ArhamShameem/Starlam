@@ -2,11 +2,24 @@ export interface Product {
   id: string;
   code: string;
   name: string;
-  category: "Woodgrain" | "Stone & Marble" | "Solid Colours" | "Fabric & Textured" | "Metallic & Special";
+  category:
+    | "Woodgrain"
+    | "Stone & Marble"
+    | "Solid Colours"
+    | "Fabric & Textured"
+    | "Metallic & Special";
   finish: "Matte" | "Gloss" | "Suede" | "Textured";
-  thickness: string[]; // e.g. ["0.8mm", "1.0mm"]
-  sheetSize: string; // "1220 x 2440 mm (4 x 8 ft)"
-  colorFamily: "Brown" | "White" | "Grey" | "Black" | "Metallic" | "Green" | "Blue" | "Warm Neutral";
+  thickness: string[];
+  sheetSize: string;
+  colorFamily:
+    | "Brown"
+    | "White"
+    | "Grey"
+    | "Black"
+    | "Metallic"
+    | "Green"
+    | "Blue"
+    | "Warm Neutral";
   image: string;
   featured?: boolean;
   isPopular?: boolean;
@@ -16,11 +29,11 @@ export interface Product {
 }
 
 export const CATEGORIES = [
-  { name: "Woodgrain", count: 32, slug: "woodgrain", icon: "Layers" },
-  { name: "Stone & Marble", count: 28, slug: "stone-marble", icon: "Grid" },
-  { name: "Solid Colours", count: 24, slug: "solid-colours", icon: "Palette" },
-  { name: "Fabric & Textured", count: 28, slug: "fabric-textured", icon: "Sparkles" },
-  { name: "Metallic & Special", count: 17, slug: "metallic-special", icon: "Flame" },
+  { name: "Woodgrain", slug: "woodgrain", icon: "Layers" },
+  { name: "Stone & Marble", slug: "stone-marble", icon: "Grid" },
+  { name: "Solid Colours", slug: "solid-colours", icon: "Palette" },
+  { name: "Fabric & Textured", slug: "fabric-textured", icon: "Sparkles" },
+  { name: "Metallic & Special", slug: "metallic-special", icon: "Flame" }
 ] as const;
 
 export const PRODUCTS: Product[] = [
@@ -30,15 +43,26 @@ export const PRODUCTS: Product[] = [
     name: "Natural Oak",
     category: "Woodgrain",
     finish: "Matte",
-    thickness: ["0.8mm", "1.0mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Brown",
-    image: "https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=800&q=80",
+    image: "/images/app-wardrobes.png",
     featured: true,
     isPopular: true,
-    description: "Authentic light natural oak grain with delicate synchronized pores, offering timeless Scandinavian and modern warmth to interiors.",
-    features: ["Scratch & impact resistant", "Zero color fading", "Hygienic easy-clean surface", "Standard 4x8 ft panel"],
-    recommendedApplications: ["Kitchen Cabinets", "Wardrobes", "Wall Paneling", "Commercial Desks"]
+    description:
+      "Natural oak woodgrain decorative laminate bringing warm, timeless character to modern joinery and furniture.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Consistent matte finish",
+      "Easy-to-clean surface"
+    ],
+    recommendedApplications: [
+      "Wardrobes",
+      "Kitchen Cabinets",
+      "Wall Panelling",
+      "Office Desks"
+    ]
   },
   {
     id: "sl-102",
@@ -46,15 +70,26 @@ export const PRODUCTS: Product[] = [
     name: "Walnut Crown",
     category: "Woodgrain",
     finish: "Matte",
-    thickness: ["1.0mm", "1.2mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Brown",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/app-living-rooms.png",
     featured: true,
     isPopular: true,
-    description: "Deep luxury crown-cut American walnut featuring contrasting grain cathedrals. Ideal for high-end executive offices and luxury living spaces.",
-    features: ["High abrasion resistance", "Realistic deep tactile pores", "Thermal resistance up to 180°C", "Anti-bacterial coating"],
-    recommendedApplications: ["Executive Office Tables", "Living Room Wall Units", "Hotel Headboards", "Luxury Doors"]
+    description:
+      "Rich crown-cut walnut woodgrain decorative laminate suited for executive interiors, living rooms, and bespoke joinery.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Warm natural grain pattern",
+      "Reliable finish consistency"
+    ],
+    recommendedApplications: [
+      "Executive Offices",
+      "Living Room Wall Units",
+      "Interior Doors",
+      "Wardrobes"
+    ]
   },
   {
     id: "sl-103",
@@ -62,31 +97,25 @@ export const PRODUCTS: Product[] = [
     name: "Smoked Oak",
     category: "Woodgrain",
     finish: "Matte",
-    thickness: ["1.0mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Brown",
-    image: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=800&q=80",
+    image: "/images/supply-fitout.png",
     featured: false,
     isPopular: true,
-    description: "Dark, moody smoked oak featuring linear charcoal undertones that add architectural depth to premium joinery work.",
-    features: ["UV protected surface", "Superior bond strength", "Moisture resistant backing", "Non-porous hygienic finish"],
-    recommendedApplications: ["Boutique Retail Displays", "Kitchen Islands", "Master Wardrobes"]
-  },
-  {
-    id: "sl-105",
-    code: "SL-105",
-    name: "Teak Elegance",
-    category: "Woodgrain",
-    finish: "Suede",
-    thickness: ["0.8mm", "1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Brown",
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
-    featured: false,
-    isPopular: false,
-    description: "Rich honey-golden teak pattern with organic flow, evoking classic architectural luxury with the resilience of modern HPL.",
-    features: ["Suede soft-touch feel", "Stain resistant to oils and coffee", "Certified low formaldehyde emissions"],
-    recommendedApplications: ["Residential Doors", "Vanity Units", "Restaurant Seating Booths"]
+    description:
+      "Deep smoked oak woodgrain with balanced dark undertones for contemporary commercial and residential joinery.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Smooth matte surface",
+      "Easy maintenance"
+    ],
+    recommendedApplications: [
+      "Retail Displays",
+      "Kitchen Cabinetry",
+      "Wardrobes"
+    ]
   },
   {
     id: "sl-207",
@@ -94,15 +123,26 @@ export const PRODUCTS: Product[] = [
     name: "Grey Marble",
     category: "Stone & Marble",
     finish: "Matte",
-    thickness: ["1.0mm", "1.2mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Grey",
-    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+    image: "/images/app-commercial-spaces.png",
     featured: true,
     isPopular: true,
-    description: "Captivating grey stone with spider-web calcite veining, replicating the visual grandeur of natural quarry stone without the weight and maintenance.",
-    features: ["Non-porous stone reproduction", "Impervious to citrus acids", "Lightweight compared to slab stone", "Seamless joinery edge matching"],
-    recommendedApplications: ["Reception Front Counters", "Luxury Lift Lobbies", "Conference Tables", "TV Backdrops"]
+    description:
+      "Refined grey stone decorative laminate with natural veining, delivering stone aesthetics with straightforward carpentry installation.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Lightweight stone alternative",
+      "Easy-to-wipe matte surface"
+    ],
+    recommendedApplications: [
+      "Reception Counters",
+      "Commercial Spaces",
+      "Living Room Units",
+      "Cafes & Retail"
+    ]
   },
   {
     id: "sl-208",
@@ -110,15 +150,25 @@ export const PRODUCTS: Product[] = [
     name: "Pietra Grey",
     category: "Stone & Marble",
     finish: "Matte",
-    thickness: ["1.0mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Grey",
-    image: "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?auto=format&fit=crop&w=800&q=80",
+    image: "/images/supply-designers.png",
     featured: true,
     isPopular: true,
-    description: "Deep charcoal-toned marble with razor-sharp white directional veins. Designed for sleek monochromatic architectural statements.",
-    features: ["Matte velvet sheen", "Zero porosity", "High wear layer rating", "Easy to cut and post-form"],
-    recommendedApplications: ["Kitchen Splashbacks", "Restroom Partitions", "Hotel Lobbies", "Accent Columns"]
+    description:
+      "Dark charcoal marble decorative laminate accented with crisp veining for sleek modern interiors.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Clean matte texture",
+      "Consistent colour tone"
+    ],
+    recommendedApplications: [
+      "Reception Desks",
+      "Kitchen Cabinetry",
+      "Feature Walls"
+    ]
   },
   {
     id: "sl-209",
@@ -126,31 +176,25 @@ export const PRODUCTS: Product[] = [
     name: "Calacatta White",
     category: "Stone & Marble",
     finish: "Gloss",
-    thickness: ["1.0mm", "1.2mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "White",
-    image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80",
+    image: "/images/supply-commercial.png",
     featured: true,
     isPopular: true,
-    description: "Iconic Italian Calacatta marble design with dramatic grey and subtle gold veining on an ultra-luminous mirror-finish gloss surface.",
-    features: ["High-gloss mirror clarity", "Scratch-resistant top coat", "Zero yellowing over time", "Food grade certified"],
-    recommendedApplications: ["Dining Table Tops", "Pantry Counters", "Feature Walls", "Retail Counters"]
-  },
-  {
-    id: "sl-212",
-    code: "SL-212",
-    name: "Nero Marquina",
-    category: "Stone & Marble",
-    finish: "Suede",
-    thickness: ["1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Black",
-    image: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=800&q=80",
-    featured: false,
-    isPopular: false,
-    description: "Deep black marble inspired by Spanish quarries, laced with striking white crystal veins for an unmistakable aura of prestige.",
-    features: ["Matte suede tactile texture", "Anti-fingerprint treatment", "Impact tested for commercial spaces"],
-    recommendedApplications: ["Bar Counters", "Executive Lounges", "Powder Room Counters"]
+    description:
+      "Classic Calacatta marble decorative laminate featuring subtle grey veining on a bright gloss surface.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Bright gloss finish",
+      "Simple everyday cleaning"
+    ],
+    recommendedApplications: [
+      "Kitchen Cabinets",
+      "Retail Counters",
+      "Feature Panelling"
+    ]
   },
   {
     id: "sl-301",
@@ -158,15 +202,25 @@ export const PRODUCTS: Product[] = [
     name: "Classic White",
     category: "Solid Colours",
     finish: "Matte",
-    thickness: ["0.8mm", "1.0mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "White",
-    image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=80",
+    image: "/images/supply-furniture.png",
     featured: true,
     isPopular: true,
-    description: "A pure, crisp solid white laminate engineered for uniform, high-traffic cabinet interiors, partitions, and bright modern millwork.",
-    features: ["Solid uniform pigment", "UV stabilized against discoloration", "Cost-effective volume staple", "Stocked in large quantities in UAE"],
-    recommendedApplications: ["Wardrobe Carcasses", "Classroom Furniture", "Hospital Clinics", "Modular Kitchens"]
+    description:
+      "Crisp, uniform solid white decorative laminate stocked for cabinetry, wardrobes, partitions, and commercial millwork.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Uniform solid colour",
+      "Ready stock availability"
+    ],
+    recommendedApplications: [
+      "Wardrobe Carcasses",
+      "Office Furniture",
+      "Modular Kitchens"
+    ]
   },
   {
     id: "sl-305",
@@ -174,47 +228,25 @@ export const PRODUCTS: Product[] = [
     name: "Cloud White",
     category: "Solid Colours",
     finish: "Matte",
-    thickness: ["0.8mm", "1.0mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "White",
-    image: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
+    image: "/images/supply-joinery.png",
     featured: true,
     isPopular: true,
-    description: "Gentle off-white with warm neutral undertones that eliminates clinical glare while bathing rooms in cozy organic daylight.",
-    features: ["Soft velvet touch", "Anti-reflective finish", "Chemical & solvent resistant"],
-    recommendedApplications: ["Residential Cabinetry", "Living Room Wall Units", "Showroom Displays"]
-  },
-  {
-    id: "sl-325",
-    code: "SL-325",
-    name: "Sage Green",
-    category: "Solid Colours",
-    finish: "Matte",
-    thickness: ["1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Green",
-    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
-    featured: false,
-    isPopular: true,
-    description: "Earthy, serene botanical sage green widely specified by contemporary interior designers for tranquil hospitality and home projects.",
-    features: ["Biophilic color palette", "Matte micro-texture", "Scratch-resistant resin core"],
-    recommendedApplications: ["Modern Kitchen Islands", "Cafe Furniture", "Spa & Wellness Interors"]
-  },
-  {
-    id: "sl-326",
-    code: "SL-326",
-    name: "Dusty Blue",
-    category: "Solid Colours",
-    finish: "Matte",
-    thickness: ["1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Blue",
-    image: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
-    featured: false,
-    isPopular: true,
-    description: "Muted coastal blue that balances vibrant personality with understated elegance. Pairs exceptionally well with warm oak grains.",
-    features: ["Superior resistance to common household cleaners", "Consistent batch color matching"],
-    recommendedApplications: ["Kids Bedrooms", "Boutique Hotel Joinery", "Vanity Units"]
+    description:
+      "Warm off-white solid decorative laminate that softens ambient lighting for calm residential and commercial interiors.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Soft matte finish",
+      "Easy to pair with woodgrains"
+    ],
+    recommendedApplications: [
+      "Residential Cabinetry",
+      "Living Room Units",
+      "Showrooms"
+    ]
   },
   {
     id: "sl-417",
@@ -222,126 +254,76 @@ export const PRODUCTS: Product[] = [
     name: "Linen Texture",
     category: "Fabric & Textured",
     finish: "Textured",
-    thickness: ["1.0mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Warm Neutral",
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80",
+    image: "/images/supply-designers.png",
     featured: true,
     isPopular: true,
-    description: "True-to-touch woven textile effect that creates warmth and acoustic coziness across large wardrobe elevations and wall surfaces.",
-    features: ["3D embossed cross-weave", "Durable against cloth friction", "Stain repellent", "Easy to vacuum and wipe clean"],
-    recommendedApplications: ["Luxury Walk-in Wardrobes", "Bedroom Feature Walls", "Hotel Suites"]
-  },
-  {
-    id: "sl-418",
-    code: "SL-418",
-    name: "Warm Fabric",
-    category: "Fabric & Textured",
-    finish: "Matte",
-    thickness: ["1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Warm Neutral",
-    image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=800&q=80",
-    featured: true,
-    isPopular: true,
-    description: "Fine-grained textured weave in warm sand tones, offering an inviting tactile backdrop for both contemporary and transitional decor.",
-    features: ["Subtle textile embossing", "Dimensional stability", "Seamless edge-banding compatibility"],
-    recommendedApplications: ["Wardrobe Doors", "Office Cubicle Partitions", "Hospitality Headboards"]
-  },
-  {
-    id: "sl-421",
-    code: "SL-421",
-    name: "Concrete Grey",
-    category: "Fabric & Textured",
-    finish: "Matte",
-    thickness: ["1.0mm", "1.2mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Grey",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-    featured: false,
-    isPopular: true,
-    description: "Industrial raw poured concrete texture with subtle trowel marks and air-pocket nuances, tailored for contemporary urban lofts.",
-    features: ["Tactile stone-grit surface", "High abrasion resilience", "Resistant to grease and hot water"],
-    recommendedApplications: ["Kitchen Cabinets", "Commercial Bar Counters", "Retail Display Plinths"]
+    description:
+      "Tactile woven textile-inspired decorative laminate bringing warmth and subtle depth to wardrobes and wall panels.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Tactile textured finish",
+      "Easy wipe maintenance"
+    ],
+    recommendedApplications: [
+      "Walk-in Wardrobes",
+      "Bedroom Panelling",
+      "Hospitality Interiors"
+    ]
   },
   {
     id: "sl-522",
     code: "SL-522",
     name: "Bronze Metal",
     category: "Metallic & Special",
-    finish: "Matte",
-    thickness: ["1.0mm"],
+    finish: "Suede",
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Metallic",
-    image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+    image: "/images/hero-homepage.png",
     featured: true,
     isPopular: true,
-    description: "Patinated architectural bronze with organic oxidization highlights that reflect ambient light with an alluring warm glow.",
-    features: ["Metallic foil underlay", "Scratch-resistant sealant layer", "Non-tarnishing", "Post-formable on curved counters"],
-    recommendedApplications: ["Reception Front Panels", "Cocktail Bar Accents", "Display Niches"]
-  },
-  {
-    id: "sl-523",
-    code: "SL-523",
-    name: "Brushed Bronze",
-    category: "Metallic & Special",
-    finish: "Matte",
-    thickness: ["1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Metallic",
-    image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
-    featured: true,
-    isPopular: true,
-    description: "Clean linear brush lines over warm bronze metallic tones, delivering industrial precision and modern sophistication.",
-    features: ["Directional metallic brush finish", "Heat resistant", "Fingerprint masked finish"],
-    recommendedApplications: ["Elevator Interiors", "Corporate Receptions", "Feature Strip Accents"]
-  },
-  {
-    id: "sl-524",
-    code: "SL-524",
-    name: "Brushed Gold",
-    category: "Metallic & Special",
-    finish: "Matte",
-    thickness: ["1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Metallic",
-    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
-    featured: false,
-    isPopular: true,
-    description: "Refined champagne brushed gold providing opulent luxury accents without the high maintenance of raw brass or bronze.",
-    features: ["True metallic sheen", "No oxidation risk", "Clean cut with standard carpentry tools"],
-    recommendedApplications: ["Jewelry Showrooms", "Luxury Vanity Units", "Feature Wall Inlays"]
-  },
-  {
-    id: "sl-612",
-    code: "SL-612",
-    name: "Charcoal Grey",
-    category: "Solid Colours",
-    finish: "Matte",
-    thickness: ["1.0mm"],
-    sheetSize: "1220 x 2440 mm (4 x 8 ft)",
-    colorFamily: "Grey",
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-    featured: true,
-    isPopular: true,
-    description: "Sleek, velvety dark charcoal that provides the ideal foundation for dramatic contrast with light woodgrains and gold accents.",
-    features: ["Deep color saturation", "Smooth anti-glare finish", "Chemical and stain tested"],
-    recommendedApplications: ["Modern Kitchen Base Units", "Entertainment Consoles", "Conference Rooms"]
+    description:
+      "Warm bronze-toned decorative laminate crafted for feature walls, reception counters, and luxury interior accents.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Warm metallic aesthetic",
+      "Clean finish for trim & panels"
+    ],
+    recommendedApplications: [
+      "Reception Counters",
+      "Feature Walls",
+      "Commercial Spaces"
+    ]
   },
   {
     id: "sl-614",
     code: "SL-614",
-    name: "Charcoal Grey (Ultra)",
+    name: "Charcoal Grey",
     category: "Solid Colours",
     finish: "Matte",
-    thickness: ["1.2mm"],
+    thickness: ["0.8mm"],
     sheetSize: "1220 x 2440 mm (4 x 8 ft)",
     colorFamily: "Grey",
-    image: "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?auto=format&fit=crop&w=800&q=80",
+    image: "/images/app-commercial-spaces.png",
     featured: true,
     isPopular: true,
-    description: "Extra-heavy duty 1.2mm solid core charcoal panel with anti-fingerprint nanotechnology surface for the highest commercial standards.",
-    features: ["Anti-fingerprint nano surface", "Micro-scratch thermal healability", "Heavy-traffic certified"],
-    recommendedApplications: ["High-Traffic Commercial Fit-outs", "Retail Counters", "Lab Benchtops"]
+    description:
+      "Deep charcoal solid decorative laminate designed to contrast effortlessly with oak, walnut, and metallic finishes.",
+    features: [
+      "0.8mm decorative laminate (HPL)",
+      "Standard 1220 x 2440 mm sheet",
+      "Rich matte tone",
+      "Versatile for modern spaces"
+    ],
+    recommendedApplications: [
+      "Kitchen Base Units",
+      "Office Desks",
+      "Retail Fit-Outs"
+    ]
   }
 ];

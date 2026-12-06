@@ -17,7 +17,7 @@ import {
   Palette,
   Flame,
   ExternalLink,
-  CheckCircle2
+  MessageCircle
 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { CATEGORIES, PRODUCTS } from "@/data/products";
@@ -27,7 +27,7 @@ import { COMPANY } from "@/data/company";
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { sampleItems, setIsSampleDrawerOpen, openQuoteModal } = useApp();
+  const { sampleItems, setIsSampleDrawerOpen } = useApp();
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
@@ -37,7 +37,6 @@ export default function Navbar() {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Focus search input when modal opens
   useEffect(() => {
     if (isSearchModalOpen) {
       setTimeout(() => {
@@ -46,7 +45,6 @@ export default function Navbar() {
     }
   }, [isSearchModalOpen]);
 
-  // Keyboard shortcut (Ctrl+K or Cmd+K) to open search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -62,7 +60,6 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Filter products for search
   const filteredQuickProducts = searchQuery.trim()
     ? PRODUCTS.filter(
         (p) =>
@@ -100,35 +97,36 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200 transition-all duration-200 shadow-2xs">
-        {/* 1. Top Announcement Bar (UAE hotline) */}
-        <div className="bg-[#071e3d] text-slate-300 text-xs py-1.5 px-4 hidden lg:block">
+        {/* 1. Top Contact Strip (Bigger & Clearer Contact + WhatsApp) */}
+        <div className="bg-[#071e3d] text-slate-200 text-xs sm:text-sm py-2 px-4 hidden lg:block">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-4 xl:gap-6">
-              <span className="flex items-center gap-1.5 text-[11px] xl:text-xs">
+              <span className="flex items-center gap-2 font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                UAE Ready Stock & Fast Dispatch
+                UAE Ready Stock
               </span>
               <span className="text-slate-500">|</span>
-              <span className="text-[11px] xl:text-xs text-slate-300">
-                Serving Interior Contractors, Joinery & Fit-Out Across UAE
+              <span className="text-slate-300">
+                Decorative Laminates & HPL (0.8mm) Across UAE
               </span>
             </div>
-            <div className="flex items-center gap-4 xl:gap-5 text-[11px] xl:text-xs">
+            <div className="flex items-center gap-5 xl:gap-6">
               <a
                 href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`}
-                className="hover:text-white transition-colors flex items-center gap-1.5"
+                className="hover:text-white transition-colors flex items-center gap-2 font-semibold"
               >
-                <Phone className="w-3 h-3 text-[#0266c8]" />
+                <Phone className="w-4 h-4 text-[#38bdf8]" />
                 {COMPANY.phone}
               </a>
               <a
                 href={COMPANY.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-400 hover:text-emerald-300 transition-colors font-medium flex items-center gap-1"
+                className="text-emerald-400 hover:text-emerald-300 transition-colors font-bold flex items-center gap-1.5"
               >
-                WhatsApp Support
-                <ExternalLink className="w-3 h-3" />
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp: {COMPANY.whatsapp}
+                <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>
@@ -150,9 +148,8 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Desktop Navigation Links (Only shown on xl: 1280px and wider, strictly single line) */}
+            {/* Desktop Navigation Links */}
             <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5">
-              {/* Home */}
               <Link
                 href="/"
                 className={`px-2 2xl:px-2.5 py-1 text-xs 2xl:text-sm font-medium rounded-md whitespace-nowrap transition-colors ${
@@ -164,7 +161,6 @@ export default function Navbar() {
                 Home
               </Link>
 
-              {/* About Us */}
               <Link
                 href="/about"
                 className={`px-2 2xl:px-2.5 py-1 text-xs 2xl:text-sm font-medium rounded-md whitespace-nowrap transition-colors ${
@@ -219,9 +215,7 @@ export default function Navbar() {
                               {cat.name}
                             </span>
                           </div>
-                          <span className="text-[11px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full font-mono">
-                            {cat.count}
-                          </span>
+                          <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-[#0266c8]" />
                         </Link>
                       ))}
                     </div>
@@ -231,7 +225,7 @@ export default function Navbar() {
                         className="text-xs font-semibold text-[#0266c8] hover:text-[#0b345f] flex items-center justify-between py-1"
                         onClick={() => setIsProductsDropdownOpen(false)}
                       >
-                        <span>View All 129+ Designs</span>
+                        <span>Explore Selected Designs</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
@@ -285,7 +279,6 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* Catalogue */}
               <Link
                 href="/catalogue"
                 className={`px-2 2xl:px-2.5 py-1 text-xs 2xl:text-sm font-medium rounded-md whitespace-nowrap transition-colors ${
@@ -297,7 +290,6 @@ export default function Navbar() {
                 Catalogue
               </Link>
 
-              {/* Why Starlam */}
               <Link
                 href="/why-starlam"
                 className={`px-2 2xl:px-2.5 py-1 text-xs 2xl:text-sm font-medium rounded-md whitespace-nowrap transition-colors ${
@@ -309,7 +301,6 @@ export default function Navbar() {
                 Why Starlam
               </Link>
 
-              {/* FAQ */}
               <Link
                 href="/faq"
                 className={`px-2 2xl:px-2.5 py-1 text-xs 2xl:text-sm font-medium rounded-md whitespace-nowrap transition-colors ${
@@ -321,7 +312,6 @@ export default function Navbar() {
                 FAQ
               </Link>
 
-              {/* Contact */}
               <Link
                 href="/contact"
                 className={`px-2 2xl:px-2.5 py-1 text-xs 2xl:text-sm font-medium rounded-md whitespace-nowrap transition-colors ${
@@ -334,30 +324,26 @@ export default function Navbar() {
               </Link>
             </nav>
 
-            {/* Right Controls Area: Perfectly Sized & Never Overflowing */}
-            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-              {/* Desktop Search Button (Icon + Label on wide screens, Icon on laptop/mobile) */}
+            {/* Right Controls: Search + Request Sample Bag + Big WhatsApp CTA */}
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
                 onClick={() => setIsSearchModalOpen(true)}
                 className="flex items-center gap-2 p-2 2xl:px-3 2xl:py-2 text-slate-600 hover:text-[#0266c8] hover:bg-slate-100 rounded-full 2xl:rounded-lg border border-transparent 2xl:border-slate-200 2xl:bg-slate-50 transition-colors"
                 title="Search designs (Ctrl+K)"
                 aria-label="Search designs"
               >
-                <Search className="w-4 h-4 sm:w-4 sm:h-4 text-slate-500" />
+                <Search className="w-4 h-4 text-slate-500" />
                 <span className="hidden 2xl:inline text-xs text-slate-400 whitespace-nowrap">
                   Search designs...
                 </span>
-                <kbd className="hidden 2xl:inline text-[10px] font-mono text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded shadow-2xs">
-                  ⌘K
-                </kbd>
               </button>
 
-              {/* Sample Kit Bag Button */}
+              {/* Request Sample Bag Button */}
               <button
                 onClick={() => setIsSampleDrawerOpen(true)}
-                className="relative p-2 sm:p-2 rounded-full text-slate-700 hover:text-[#0266c8] hover:bg-slate-100 transition-colors shrink-0"
-                title="View Sample Kit"
-                aria-label="View Sample Kit"
+                className="relative p-2 rounded-full text-slate-700 hover:text-[#0266c8] hover:bg-slate-100 transition-colors shrink-0"
+                title="Request Sample"
+                aria-label="Request Sample"
               >
                 <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                 {sampleItems.length > 0 && (
@@ -367,18 +353,18 @@ export default function Navbar() {
                 )}
               </button>
 
-              {/* "Request a Quote" Button:
-                  - Visible on sm+ (tablets & desktop)
-                  - Hidden on xs mobile screens to ensure the hamburger icon fits comfortably without clipping */}
-              <button
-                onClick={() => openQuoteModal(null)}
-                className="hidden sm:inline-flex bg-[#0266c8] hover:bg-[#071e3d] text-white text-xs 2xl:text-sm font-semibold px-3 2xl:px-4 py-2 2xl:py-2.5 rounded-lg shadow-2xs transition-all duration-200 items-center gap-1.5 group shrink-0 whitespace-nowrap"
+              {/* Big WhatsApp Button (Replacing Request a Quote) */}
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 2xl:px-5 py-2 2xl:py-2.5 rounded-lg shadow-sm transition-all duration-200 items-center gap-2 group shrink-0 whitespace-nowrap"
               >
-                <span>Request a Quote</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </button>
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Us</span>
+              </a>
 
-              {/* Mobile / Tablet Menu Trigger (Visible on screens below xl) */}
+              {/* Mobile Menu Trigger */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="xl:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
@@ -394,10 +380,10 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* 3. Mobile & Tablet Menu Drawer (when hamburger clicked) */}
+        {/* 3. Mobile & Tablet Menu Drawer */}
         {isMobileMenuOpen && (
           <div className="xl:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-8 shadow-2xl max-h-[calc(100vh-65px)] overflow-y-auto animate-in slide-in-from-top-2">
-            {/* Quick Search on Mobile Drawer */}
+            {/* Mobile Quick Search */}
             <div className="mb-4">
               <div
                 onClick={() => {
@@ -411,21 +397,20 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Mobile Quote Primary CTA Button */}
+            {/* Big Mobile WhatsApp Primary CTA */}
             <div className="mb-4 sm:hidden">
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  openQuoteModal(null);
-                }}
-                className="w-full bg-[#0266c8] text-white py-3 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm"
+              <a
+                href={COMPANY.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 shadow-sm"
               >
-                <span>Request a Project Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <MessageCircle className="w-5 h-5" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
 
-            {/* Navigation Links */}
             <div className="flex flex-col space-y-1">
               <Link
                 href="/"
@@ -447,7 +432,6 @@ export default function Navbar() {
                 About Us
               </Link>
 
-              {/* Products Sub-section */}
               <div className="py-1">
                 <Link
                   href="/products"
@@ -455,9 +439,7 @@ export default function Navbar() {
                   className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 rounded-lg"
                 >
                   <span>Products Collection</span>
-                  <span className="text-[10px] bg-[#0266c8]/10 text-[#0266c8] px-2 py-0.5 rounded-full font-mono">
-                    129+ Designs
-                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
                 </Link>
                 <div className="pl-6 pr-2 py-1 space-y-1">
                   {CATEGORIES.map((cat) => (
@@ -468,13 +450,11 @@ export default function Navbar() {
                       className="flex items-center justify-between py-1.5 px-2 text-xs text-slate-600 hover:text-[#0266c8] rounded"
                     >
                       <span>{cat.name}</span>
-                      <span className="text-[10px] text-slate-400 font-mono">{cat.count}</span>
                     </Link>
                   ))}
                 </div>
               </div>
 
-              {/* Applications Sub-section */}
               <div className="py-1">
                 <Link
                   href="/applications"
@@ -539,26 +519,25 @@ export default function Navbar() {
               </Link>
             </div>
 
-            {/* Bottom Contact and Cart */}
             <div className="mt-6 pt-4 border-t border-slate-100 space-y-3">
               <button
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   setIsSampleDrawerOpen(true);
                 }}
-                className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800"
+                className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800"
               >
                 <span className="flex items-center gap-2">
                   <ShoppingBag className="w-4 h-4 text-[#0266c8]" />
-                  Your Sample Basket
+                  Request Sample
                 </span>
-                <span className="bg-[#0266c8] text-white text-[11px] px-2 py-0.5 rounded-full font-bold">
+                <span className="bg-[#0266c8] text-white text-xs px-2.5 py-0.5 rounded-full font-bold">
                   {sampleItems.length} Selected
                 </span>
               </button>
 
-              <div className="pt-2 flex items-center justify-between text-xs text-slate-600 px-1">
-                <span>Dubai Sales Desk:</span>
+              <div className="pt-2 flex items-center justify-between text-sm text-slate-700 px-1">
+                <span>Call Sales Desk:</span>
                 <a href={`tel:${COMPANY.phone.replace(/\s+/g, "")}`} className="font-bold text-[#071e3d]">
                   {COMPANY.phone}
                 </a>
@@ -568,17 +547,15 @@ export default function Navbar() {
         )}
       </header>
 
-      {/* 4. Global Search Modal (Ctrl+K or Search Icon click) */}
+      {/* 4. Global Search Modal */}
       {isSearchModalOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto">
           <div className="flex min-h-full items-start justify-center p-4 pt-16 sm:pt-24 text-center">
-            {/* Backdrop */}
             <div
               onClick={() => setIsSearchModalOpen(false)}
               className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
             />
 
-            {/* Search Dialog Box */}
             <div className="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all w-full max-w-lg border border-slate-200">
               <div className="p-4 border-b border-slate-200 flex items-center gap-3 bg-slate-50">
                 <Search className="w-5 h-5 text-slate-400 shrink-0" />
@@ -593,7 +570,7 @@ export default function Navbar() {
                       router.push(`/products?search=${encodeURIComponent(searchQuery)}`);
                     }
                   }}
-                  placeholder="Search design code (e.g. SL-102), woodgrain, marble, matte..."
+                  placeholder="Search design code, woodgrain, marble, matte..."
                   className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden"
                 />
                 <button
@@ -604,7 +581,6 @@ export default function Navbar() {
                 </button>
               </div>
 
-              {/* Search Results */}
               <div className="p-3 max-h-80 overflow-y-auto">
                 {searchQuery.trim().length > 0 ? (
                   filteredQuickProducts.length > 0 ? (
@@ -630,7 +606,7 @@ export default function Navbar() {
                               </span>
                             </div>
                             <div className="text-[11px] text-slate-500 mt-0.5">
-                              {p.category} • {p.finish} • 4x8 ft
+                              {p.category} • {p.finish} • 0.8mm • 4x8 ft
                             </div>
                           </div>
                           <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -645,7 +621,7 @@ export default function Navbar() {
                 ) : (
                   <div className="py-4 px-2 space-y-3">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                      Popular Categories
+                      Collections
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {CATEGORIES.map((cat) => (
@@ -657,7 +633,7 @@ export default function Navbar() {
                           }}
                           className="bg-slate-100 hover:bg-[#0266c8]/10 hover:text-[#0266c8] text-slate-700 text-xs px-3 py-1.5 rounded-lg transition-colors"
                         >
-                          {cat.name} ({cat.count})
+                          {cat.name}
                         </button>
                       ))}
                     </div>
